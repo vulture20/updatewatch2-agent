@@ -11,6 +11,12 @@ numbers (server, agent, transfer protocol, DB schema), which evolve on
 their own schedules; a protocol bump is called out inline below where a
 change caused one, but this changelog isn't that changelog.
 
+## [1.0.36] - 2026-12-30
+
+### Security
+
+- **.NET packages 10.0.11 → 10.0.16** (`Microsoft.Extensions.Hosting`, `.Hosting.Systemd`, `.Hosting.WindowsServices`, `.Http`), catching up with the five .NET 10 security releases 10.0.12–10.0.16. `dotnet list package --vulnerable` flagged none of the previously referenced package versions; no code changes. Because the agent is published self-contained, it bundles its own .NET runtime: updating .NET on a host has no effect on it, and runtime security fixes only reach installed agents through a new agent release.
+
 ## [1.0.35] - 2026-10-15
 
 ### Fixed
